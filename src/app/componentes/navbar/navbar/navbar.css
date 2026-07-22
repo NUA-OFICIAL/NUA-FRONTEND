@@ -1,0 +1,24 @@
+.button-menu {
+  transition: color 0.2s ease;
+}
+
+.button-menu:hover{
+    border-bottom: 2px solid #C42063;
+    padding-bottom: 2px;
+}
+
+.nua-button{
+    border: 1px solid;
+    padding: 10px 15px;
+    border-radius: 10px;
+    background-color: #10422B;
+    color: white;
+    font-weight: 500;
+    transition: transform 0.2s ease, background-color 0.2s ease; 
+}
+
+.nua-button:hover{
+    background-color: #10422bcb;
+    cursor: pointer;
+    transform: translateY(-2px);
+}

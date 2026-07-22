@@ -1,0 +1,287 @@
+<nav
+  class="absolute top-4 left-0 right-0 z-50 mx-2 flex items-center justify-between rounded-xl bg-white/80 px-4 py-2 text-black shadow-lg lg:mx-10"
+>
+  <!-- Logo -->
+  <div class="flex items-center gap-2">
+    <img
+      src="/logo-nua.png"
+      class="w-10"
+      alt="NUA Logo"
+    />
+
+    <span class="text-2xl font-bold text-[#C42063]">
+      LIA
+    </span>
+  </div>
+
+  <!-- Menú desktop -->
+  <ul class="hidden gap-6 lg:flex">
+    <li>
+      <a
+        routerLink="/"
+        class="button-menu"
+      >
+        Inicio
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/calendario"
+        class="button-menu"
+      >
+        Calendario
+      </a>
+    </li>
+
+    <li>
+      <a
+        routerLink="/biblioteca"
+        class="button-menu"
+      >
+        Biblioteca
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="#acerca-de"
+        class="button-menu"
+      >
+        Acerca de
+      </a>
+    </li>
+
+    <li>
+      <a
+        href="#contacto"
+        class="button-menu"
+      >
+        Contacto
+      </a>
+    </li>
+  </ul>
+
+  <!-- Botones desktop -->
+  <ul class="hidden items-center gap-4 lg:flex">
+    <li class="cursor-pointer hover:text-gray-500">
+      Español
+    </li>
+
+    <li>
+      <button
+        type="button"
+        (click)="login()"
+        class="nua-button px-4 py-2"
+      >
+        Iniciar sesión
+      </button>
+    </li>
+  </ul>
+
+  <!-- Hamburger móvil -->
+  <button
+    type="button"
+    aria-label="Abrir menú"
+    class="flex flex-col gap-1 lg:hidden"
+    (click)="toggleMenu()"
+  >
+    <span class="h-[3px] w-6 rounded bg-black"></span>
+    <span class="h-[3px] w-6 rounded bg-black"></span>
+    <span class="h-[3px] w-6 rounded bg-black"></span>
+  </button>
+</nav>
+
+<!-- Menú móvil -->
+@if (open) {
+  <div
+    class="absolute top-20 left-0 right-0 z-40 mx-3 rounded-xl bg-white p-4 shadow-md lg:hidden"
+  >
+    <ul class="flex flex-col gap-4 text-lg">
+      <li>
+        <a
+          routerLink="/"
+          class="button-menu"
+          (click)="cerrarMenu()"
+        >
+          Inicio
+        </a>
+      </li>
+
+      <li>
+        <a
+          routerLink="/calendario"
+          class="button-menu"
+          (click)="cerrarMenu()"
+        >
+          Calendario
+        </a>
+      </li>
+
+      <li>
+        <a
+          routerLink="/biblioteca"
+          class="button-menu"
+          (click)="cerrarMenu()"
+        >
+          Biblioteca
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#acerca-de"
+          class="button-menu"
+          (click)="cerrarMenu()"
+        >
+          Acerca de
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="#contacto"
+          class="button-menu"
+          (click)="cerrarMenu()"
+        >
+          Contacto
+        </a>
+      </li>
+
+      <li class="pt-2">
+        <button
+          type="button"
+          (click)="login()"
+          class="nua-button w-full px-4 py-2"
+        >
+          Iniciar sesión
+        </button>
+      </li>
+    </ul>
+  </div>
+}
+
+<!-- Modal de login -->
+@if (loginOpen) {
+  <div
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 backdrop-blur-sm"
+    (mousedown)="cerrarLogin()"
+  >
+    <div
+      class="relative w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl"
+      (mousedown)="evitarCierre($event)"
+    >
+      <!-- Botón cerrar -->
+      <button
+        type="button"
+        aria-label="Cerrar inicio de sesión"
+        class="absolute right-5 top-4 text-3xl leading-none text-gray-400 transition hover:text-gray-700"
+        (click)="cerrarLogin()"
+      >
+        &times;
+      </button>
+
+      <!-- Encabezado -->
+      <div class="mb-7 text-center">
+        <img
+          src="/logo-nua.png"
+          alt="NUA Logo"
+          class="mx-auto mb-3 w-16"
+        />
+
+        <h2 class="text-3xl font-bold text-[#C42063]">
+          Bienvenido a LIA
+        </h2>
+
+        <p class="mt-2 text-sm text-gray-500">
+          Ingresa tus datos para continuar
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <form
+        class="flex flex-col gap-5"
+        (ngSubmit)="iniciarSesion()"
+      >
+        <div>
+          <label
+            for="email"
+            class="mb-2 block text-sm font-semibold text-gray-700"
+          >
+            Correo electrónico
+          </label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            [(ngModel)]="email"
+            placeholder="correo@ejemplo.com"
+            autocomplete="email"
+            required
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-[#C42063] focus:ring-2 focus:ring-[#C42063]/20"
+          />
+        </div>
+
+        <div>
+          <div class="mb-2 flex items-center justify-between">
+            <label
+              for="password"
+              class="text-sm font-semibold text-gray-700"
+            >
+              Contraseña
+            </label>
+
+            <button
+              type="button"
+              class="text-sm font-medium text-[#C42063] hover:underline"
+            >
+              ¿La olvidaste?
+            </button>
+          </div>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            [(ngModel)]="password"
+            placeholder="Ingresa tu contraseña"
+            autocomplete="current-password"
+            required
+            class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-[#C42063] focus:ring-2 focus:ring-[#C42063]/20"
+          />
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-2 text-sm text-gray-600">
+          <input
+            type="checkbox"
+            name="mantenerSesion"
+            [(ngModel)]="mantenerSesion"
+            class="h-4 w-4 accent-[#C42063]"
+          />
+
+          Mantener mi sesión iniciada
+        </label>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-[#C42063] px-4 py-3 font-bold text-white transition hover:bg-[#a91952] active:scale-[0.98]"
+        >
+          Iniciar sesión
+        </button>
+      </form>
+
+      <div class="mt-6 text-center text-sm text-gray-500">
+        ¿No tienes una cuenta?
+
+        <a
+          routerLink="/registro"
+          class="font-semibold text-[#C42063] hover:underline"
+          (click)="cerrarLogin()"
+        >
+          Regístrate
+        </a>
+      </div>
+    </div>
+  </div>
+}
